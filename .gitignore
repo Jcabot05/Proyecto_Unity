@@ -1,0 +1,18 @@
+# Carpeta generada automáticamente
+/[Ll]ibrary/
+# Archivos temporales
+/[Tt]emp/
+/[Oo]bj/
+# Archivos de cache
+/[Bb]uild/
+# Registro de builds
+/[Ll]ogs/
+
+# Archivos de soluciones de IDEs
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.sln.docstates
+*.user
+*.userprefs
