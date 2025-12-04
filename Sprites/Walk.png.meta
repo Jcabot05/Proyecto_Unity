@@ -26,9 +26,6 @@ TextureImporter:
   - first:
       213: 7144598999076838305
     second: Walk_7
-  - first:
-      213: 7500509103958437945
-    second: Walk_8
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -140,10 +137,10 @@ TextureImporter:
       name: Walk_0
       rect:
         serializedVersion: 2
-        x: 25
+        x: 11
         y: 0
-        width: 60
-        height: 70
+        width: 105
+        height: 71
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -162,10 +159,10 @@ TextureImporter:
       name: Walk_1
       rect:
         serializedVersion: 2
-        x: 153
+        x: 139
         y: 0
-        width: 60
-        height: 70
+        width: 105
+        height: 71
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -184,10 +181,10 @@ TextureImporter:
       name: Walk_2
       rect:
         serializedVersion: 2
-        x: 281
+        x: 266
         y: 0
-        width: 60
-        height: 70
+        width: 105
+        height: 72
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -206,10 +203,10 @@ TextureImporter:
       name: Walk_3
       rect:
         serializedVersion: 2
-        x: 409
+        x: 393
         y: 0
-        width: 60
-        height: 70
+        width: 105
+        height: 72
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -228,9 +225,9 @@ TextureImporter:
       name: Walk_4
       rect:
         serializedVersion: 2
-        x: 536
+        x: 521
         y: 0
-        width: 60
+        width: 105
         height: 71
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -250,10 +247,10 @@ TextureImporter:
       name: Walk_5
       rect:
         serializedVersion: 2
-        x: 665
+        x: 651
         y: 0
-        width: 60
-        height: 70
+        width: 105
+        height: 71
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -272,10 +269,10 @@ TextureImporter:
       name: Walk_6
       rect:
         serializedVersion: 2
-        x: 793
+        x: 778
         y: 0
-        width: 60
-        height: 69
+        width: 105
+        height: 72
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -294,10 +291,10 @@ TextureImporter:
       name: Walk_7
       rect:
         serializedVersion: 2
-        x: 921
+        x: 906
         y: 0
-        width: 60
-        height: 70
+        width: 105
+        height: 72
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -308,28 +305,6 @@ TextureImporter:
       bones: []
       spriteID: 1ab169a9fe6b62360800000000000000
       internalID: 7144598999076838305
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Walk_8
-      rect:
-        serializedVersion: 2
-        x: 1048
-        y: 0
-        width: 60
-        height: 71
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 930b6086a49271860800000000000000
-      internalID: 7500509103958437945
       vertices: []
       indices: 
       edges: []
@@ -356,7 +331,6 @@ TextureImporter:
       Walk_5: 2416434504916517810
       Walk_6: -6428935122508569504
       Walk_7: 7144598999076838305
-      Walk_8: 7500509103958437945
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

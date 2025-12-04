@@ -7,6 +7,8 @@ public class PlayerController : MonoBehaviour
     public float playerJumpForce = 20f;
     public float playerSpeed = 5f;
     public Sprite[] mySprites;
+    public Sprite arrowSprite;
+    public float arrowSpeed = 10f;
     private int index = 0;
 
     private Rigidbody2D myrigidbody2D;
@@ -32,8 +34,29 @@ public class PlayerController : MonoBehaviour
         myrigidbody2D.linearVelocity = new Vector2(playerSpeed, myrigidbody2D.linearVelocity.y);
         if (Input.GetKeyDown(KeyCode.E))
         {
-            /*Instantiate(Bullet, transform.position, Quaternion.identity);*/
+            ShootArrow();
         }
+    }
+
+    void ShootArrow()
+    {
+        if (arrowSprite == null) return;
+        
+        GameObject arrow = new GameObject("Arrow");
+        arrow.transform.position = transform.position + Vector3.right;
+        
+        SpriteRenderer sr = arrow.AddComponent<SpriteRenderer>();
+        sr.sprite = arrowSprite;
+        
+        Rigidbody2D rb = arrow.AddComponent<Rigidbody2D>();
+        rb.gravityScale = 0;
+        rb.linearVelocity = new Vector2(arrowSpeed, 0);
+        
+        BoxCollider2D collider = arrow.AddComponent<BoxCollider2D>();
+        collider.isTrigger = true;
+        collider.tag = "Arrow";
+        
+        Destroy(arrow, 5f);
     }
 
     IEnumerator WalkCoRutine()
