@@ -14,6 +14,9 @@ public class Camara2D : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        transform.position = new Vector3(targetPlayer.position.x + 6f,0,-10);
+        if (targetPlayer != null)
+        {
+            transform.position = new Vector3(targetPlayer.position.x + 6f, 0, -10);
+        }
     }
 }

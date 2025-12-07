@@ -9,19 +9,25 @@ public class PlayerController : MonoBehaviour
     public Sprite[] mySprites;
     public Sprite arrowSprite;
     public float arrowSpeed = 10f;
+    public float fallThreshold = -10f;
     private int index = 0;
 
     private Rigidbody2D myrigidbody2D;
     private SpriteRenderer mySpriteRenderer;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         myrigidbody2D = GetComponent<Rigidbody2D>();
         mySpriteRenderer = GetComponent<SpriteRenderer>();
         StartCoroutine(WalkCoRutine());
-        //myGameManager = FindObjectOfType<GameManager>();
-    
+        
+        // Crear CoinCounter si no existe
+        if (FindObjectOfType<CoinCounter>() == null)
+        {
+            GameObject coinCounterObj = new GameObject("CoinCounter");
+            coinCounterObj.AddComponent<CoinCounter>();
+            Debug.Log("CoinCounter creado automáticamente");
+        }
     }
 
     // Update is called once per frame
@@ -36,11 +42,19 @@ public class PlayerController : MonoBehaviour
         {
             ShootArrow();
         }
+        
+        // Detectar si el jugador se cae
+        if (transform.position.y < fallThreshold)
+        {
+            PlayerDeath();
+        }
     }
 
     void ShootArrow()
     {
         if (arrowSprite == null) return;
+        
+        AudioManager.PlayShootSound();
         
         GameObject arrow = new GameObject("Arrow");
         arrow.transform.position = transform.position + Vector3.right;
@@ -54,7 +68,6 @@ public class PlayerController : MonoBehaviour
         
         BoxCollider2D collider = arrow.AddComponent<BoxCollider2D>();
         collider.isTrigger = true;
-        collider.tag = "Arrow";
         
         Destroy(arrow, 5f);
     }
@@ -70,4 +83,48 @@ public class PlayerController : MonoBehaviour
         }
         StartCoroutine(WalkCoRutine());
     }
+
+    void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.CompareTag("ItemGood"))
+        {
+            CoinCounter.AddCoin();
+            Destroy(collision.gameObject);
+        }
+        else if (collision.CompareTag("ItemBad"))
+        {
+            Destroy(collision.gameObject);
+            PlayerDeath();
+        }
+        else if (collision.CompareTag("DeathZone"))
+        {
+            PlayerDeath();
+        }
+        else if (collision.gameObject.GetComponent<Enemy>() != null)
+        {
+            Debug.Log("Colisión trigger detectada con enemigo: " + collision.gameObject.name);
+            PlayerDeath();
+        }
+    }
+
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        Debug.Log("Colisión normal detectada con: " + collision.gameObject.name);
+        Enemy enemy = collision.gameObject.GetComponent<Enemy>();
+        if (enemy != null)
+        {
+            Debug.Log("Colisión normal con enemigo detectada");
+            PlayerDeath();
+        }
+    }
+
+    void PlayerDeath()
+    {
+        Debug.Log("Jugador muerto");
+        AudioManager.PlayDeathSound();
+        GameOverManager.ShowGameOver();
+        // Desactivar el gameobject en lugar de destruirlo inmediatamente
+        gameObject.SetActive(false);
+    }
+
 }
